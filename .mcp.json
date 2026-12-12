@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "factorio-planner": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/server.cjs"]
+    }
+  }
+}

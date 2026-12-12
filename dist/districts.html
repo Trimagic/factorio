@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Все районы плана Factorio: что принимает и отдаёт каждый район, какие поезда приходят и уходят, что строить и как проверить.">
+  <title>Районы · Factorio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="metallurgy.css">
+  <link rel="stylesheet" href="districts.css">
+  <script src="district-plan.js" defer></script>
+  <script src="fleet-plan.js" defer></script>
+  <script src="districts.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><span>FACTORY PLAN<span class="brand-caption">ПЛАНИРОВЩИК ДЛЯ FACTORIO</span></span></div>
+    <nav aria-label="Разделы планировщика"><a class="button metal-link" href="./">← Общая карта</a> <a class="button metal-link" href="metallurgy.html">Металлургия</a> <a class="button metal-link" href="build.html">Застройка</a> <a class="button metal-link" href="rail-lab.html">Тренажёр Ж/д</a></nav>
+  </header>
+  <main class="districts">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span></span> НАУВИС / ВСЕ РАЙОНЫ</p>
+        <h1>Районы фабрики</h1>
+        <p class="subtitle">Что каждый район принимает и отдаёт, какие поезда к нему ходят и что в нём строить. Расчёт на 30 пакетов в минуту каждого цвета, состав 1 локомотив + 3 вагона.</p>
+      </div>
+    </section>
+
+    <section class="metal-panel">
+      <div class="metal-map-head">
+        <h2>Сводка</h2>
+        <div class="phase-buttons" id="dist-phases" aria-label="Этап"></div>
+        <p>Нажми на название, чтобы перейти к карточке района.</p>
+      </div>
+      <div class="dist-table-wrap">
+        <table class="dist-table">
+          <colgroup><col class="c-name"><col class="c-phase"><col class="c-io"><col class="c-io"><col class="c-lines"></colgroup>
+          <thead><tr><th>Район</th><th>Этап</th><th>Принимает</th><th>Отдаёт</th><th>Поезда</th></tr></thead>
+          <tbody id="dist-summary"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="dist-cards" class="dist-cards"></div>
+  </main>
+</body>
+</html>

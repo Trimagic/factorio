@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подробная застройка каждого района Factorio: какие здания, сколько штук, что приходит и уходит в минуту.">
+  <title>Застройка районов · Factorio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="metallurgy.css">
+  <link rel="stylesheet" href="build.css">
+  <script src="district-plan.js" defer></script>
+  <script src="item-data.js" defer></script>
+  <script src="fleet-plan.js" defer></script>
+  <script src="build-plan.js" defer></script>
+  <script src="build.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><span>FACTORY PLAN<span class="brand-caption">ПЛАНИРОВЩИК ДЛЯ FACTORIO</span></span></div>
+    <nav aria-label="Разделы планировщика"><a class="button metal-link" href="./">← Общая карта</a> <a class="button metal-link" href="districts.html">Районы</a> <a class="button metal-link" href="metallurgy.html">Металлургия</a> <a class="button metal-link" href="rail-lab.html">Тренажёр Ж/д</a></nav>
+  </header>
+  <main class="districts">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span></span> НАУВИС / ЗАСТРОЙКА</p>
+        <h1>Застройка районов</h1>
+        <p class="subtitle">Для каждого района: что приезжает, какие цехи стоят внутри, сколько зданий и что уезжает. Числа — в минуту, сборочный автомат 2, электропечь, без модулей. Линии на схеме показывают, какой цех чем кормится. Значок 🚂 Л01…Л27 — номер поезда, как на общей карте: рядом написано, что он везёт и откуда куда.</p>
+        <p class="bp-total" id="bp-total"></p>
+      </div>
+    </section>
+    <div class="bp-layout">
+      <nav class="bp-nav" id="bp-nav" aria-label="Районы"></nav>
+      <div id="bp-list"></div>
+    </div>
+  </main>
+</body>
+</html>

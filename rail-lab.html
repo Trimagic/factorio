@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Тренажёр железной дороги Factorio со светофорами, поездами, развилками и пошаговым движением.">
+  <title>Железная дорога · Factorio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rail-lab.css">
+  <script src="rail-lab-plan.js" defer></script>
+  <script src="rail-lab-model.js" defer></script>
+  <script src="rail-lab.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><span>FACTORY PLAN<span class="brand-caption">ПЛАНИРОВЩИК ДЛЯ FACTORIO</span></span></div>
+    <nav aria-label="Разделы планировщика"><a class="button plan-page-link" href="./">← Общая карта</a> <a class="button plan-page-link" href="districts.html">Районы</a></nav>
+  </header>
+  <main class="rail-lab">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span></span> FACTORIO / ЖЕЛЕЗНОДОРОЖНЫЙ ТРЕНАЖЁР</p>
+        <h1>Железная дорога</h1>
+        <p class="subtitle">Расставь светофоры, выбери маршруты и посмотри, где поезда ждут друг друга.</p>
+      </div>
+      <a class="button plan-page-link" href="#rail-guide">Гайд по строительству ↓</a>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="lab-title">
+      <header class="lab-head">
+        <h2 id="lab-title">Симулятор</h2>
+        <div class="phase-buttons" id="lab-scenes" aria-label="Примеры путей"></div>
+        <p id="lab-instruction"></p>
+      </header>
+      <div class="lab-workspace">
+        <div class="lab-main">
+          <div class="lab-controls">
+            <div class="lab-tools" aria-label="Инструмент">
+              <button type="button" class="phase-button" data-lab-tool="chain"><i class="lab-icon chain"></i>Проходной</button>
+              <button type="button" class="phase-button" data-lab-tool="regular"><i class="lab-icon regular"></i>Обычный</button>
+              <button type="button" class="phase-button" data-lab-tool="erase">Убрать сигнал</button>
+              <button type="button" class="phase-button" data-lab-tool="train">Поставить поезд</button>
+            </div>
+            <label class="lab-check"><input id="lab-blocks" type="checkbox" checked> Цвета блоков</label>
+          </div>
+          <p class="lab-hint" id="lab-tool-hint"></p>
+          <div class="lab-scroll" tabindex="0" aria-label="Прокручиваемая схема путей">
+            <div class="lab-stage" id="lab-stage">
+              <canvas id="lab-canvas" width="1020" height="510" aria-hidden="true"></canvas>
+              <div id="lab-slots"></div>
+            </div>
+          </div>
+          <div class="lab-legend">
+            <span><i class="lab-lamp green"></i> Свободно</span>
+            <span><i class="lab-lamp yellow"></i> Есть резерв</span>
+            <span><i class="lab-lamp red"></i> Закрыто</span>
+            <span><i class="lab-lamp blue"></i> Часть маршрутов открыта</span>
+          </div>
+          <div class="lab-play">
+            <button type="button" class="button lab-primary" id="lab-run">Пуск</button>
+            <button type="button" class="button" id="lab-step">Один шаг</button>
+            <button type="button" class="button" id="lab-rewind">В начало</button>
+            <label>Темп <select id="lab-speed"><option value="520">Медленно</option><option value="260" selected>Обычно</option><option value="90">Быстро</option></select></label>
+            <output id="lab-frame">Шаг 0</output>
+          </div>
+        </div>
+        <aside class="lab-sidebar" aria-labelledby="lab-trains-title">
+          <h3 id="lab-trains-title">Поезда</h3>
+          <label>Маршрут <select id="lab-route"></select></label>
+          <div class="lab-train-options">
+            <label>Вагонов <select id="lab-wagons"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+            <label class="lab-check"><input id="lab-park" type="checkbox"> Стоянка</label>
+          </div>
+          <button type="button" class="button" id="lab-add">Добавить в начало</button>
+          <p class="lab-hint">Для другой позиции выбери «Поставить поезд» и нажми на рельс выбранного маршрута.</p>
+          <div id="lab-trains"></div>
+          <div class="lab-layout-actions">
+            <button type="button" class="button" id="lab-preset">Восстановить пример</button>
+            <button type="button" class="button" id="lab-clear">Снять все светофоры</button>
+          </div>
+          <p id="lab-feedback" class="lab-feedback" role="status"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="lab-panel lab-guide" id="rail-guide" aria-labelledby="lab-guide-title">
+      <h2 id="lab-guide-title">Как построить железную дорогу</h2>
+      <div class="lab-guide-grid">
+        <article><h3>1. Начни со сквозных станций</h3><p>Для состава 1–3 оставь прямой участок под локомотив и три вагона. Остановка стоит справа по ходу прибытия. За ней оставь выезд вперёд и поворот на обратный путь. Для первой руды «+» ждёт полного груза, «−» — пустого.</p></article>
+        <article><h3>2. Раздели движения</h3><p>На магистрали удобны две параллельные колеи, по одной в каждую сторону. Один сигнал у рельса оставляет проход только со своей стороны по ходу. На общем двустороннем участке поставь сигнал для обратного хода строго напротив, в парную клетку.</p></article>
+        <article><h3>3. Защити стрелки</h3><p>Перед слиянием или пересечением поставь <b>проходной Ж/д светофор</b> на каждом въезде. После последней стрелки поставь <b>Ж/д светофор</b>, если за ним помещается весь поезд до следующего сигнала или остановки. Обе стороны узла проверяй по направлению движения.</p></article>
+        <article><h3>4. Проверь каждую остановку</h3><p>Поставь реальный состав на станцию и проверь хвост. Если вагон всё ещё на стрелке, отодвинь платформу или удлини карман. Сначала лимит 1. Два состава требуют дополнительного места ожидания вне магистрали.</p></article>
+        <article><h3>5. Прочитай причину остановки</h3><p>«Нет пути» — проверь сторону остановки, пары сигналов и соединения рельсов. Красный сигнал — блок занят или дальнейший путь закрыт. Синий на проходном сообщает, что открыты только некоторые маршруты. Цвета самих рельсов показывают границы блоков.</p></article>
+        <article><h3>6. Прогони два поезда</h3><p>Сначала пропусти составы по одному. Затем в тренажёре поставь поезд на стоянку за развилкой и запусти второй. Исправная горловина держит его перед стрелками, пока хвост первого состава не освободит нужный блок.</p></article>
+      </div>
+      <h3>Что попробовать</h3>
+      <ul class="lab-exercises">
+        <li><button type="button" class="button" data-lab-lesson="yard">Петля разгрузки</button><span>Повтори свой выезд от железа по нижней диагонали. Верхняя диагональ принимает поезд, правая прямая выпускает его.</span></li>
+        <li><button type="button" class="button" data-lab-lesson="crossing">Перекрёсток</button><span>Сравни проходной и обычный на западном въезде, пока восточный выход занят. Запусти поезда по шагам и следи за северным маршрутом.</span></li>
+        <li><button type="button" class="button" data-lab-lesson="choice">Синий сигнал</button><span>Займи верхний выход, затем пусти поезд по нижнему. Оба поезда видят один и тот же вход, но решение зависит от маршрута.</span></li>
+        <li><button type="button" class="button" data-lab-lesson="passing">Встречные и разъезд</button><span>Удали одну половину пары на западном подходе. Посмотри, у какого поезда пропал маршрут.</span></li>
+      </ul>
+      <p class="lab-model-note">Тренажёр рассчитывает блоки, направления, длину состава и резервирование на заданных маршрутах. Скорость условная. Поезда остаются у конечной точки, пока ты их не уберёшь или не вернёшь в начало. В игре сверяй геометрию со светлыми клетками размещения.</p>
+      <p class="plan-sources"><a href="https://wiki.factorio.com/Tutorial:Train_signals">Сигналы и разъезды</a> · <a href="https://wiki.factorio.com/Railway">Пути и расписание</a> · <a href="https://wiki.factorio.com/Train_stop">Остановки и лимиты</a></p>
+    </section>
+  </main>
+</body>
+</html>

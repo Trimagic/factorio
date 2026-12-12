@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный план перехода на железнодорожную фабрику в Factorio.">
+  <title>Рельсовый планировщик · Factorio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="district-plan.js" defer></script>
+  <script src="fleet-plan.js" defer></script>
+  <script src="item-data.js" defer></script>
+  <script src="item-routes.js" defer></script>
+  <script src="item-catalog.js" defer></script>
+  <script src="planner.js" defer></script>
+  <script src="rail-plan.js" defer></script>
+  <script src="space-plan.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><span>FACTORY PLAN<span class="brand-caption">ПЛАНИРОВЩИК ДЛЯ FACTORIO</span></span></div>
+    <button class="button" id="reset" type="button">Сбросить карту</button>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span></span> НАУВИС / ПЛАН РАЗВИТИЯ</p>
+        <h1>Рельсовая фабрика</h1>
+        <p class="subtitle">Карта повторяет твою базу: сетка кольцевых развязок, что уже построено и куда ставить новые районы.</p>
+      </div>
+      <div class="train-standard"><strong>1–3</strong><span>СТАНДАРТ СОСТАВА<br><b>1 локомотив · 3 вагона</b></span></div>
+    </section>
+    <nav class="plan-views" aria-label="Виды плана">
+      <button type="button" class="view-button" data-view="network" aria-pressed="true">Общая карта</button>
+      <button type="button" class="view-button" data-view="first" aria-pressed="false">Первый рейс</button>
+      <button type="button" class="view-button" data-view="junction" aria-pressed="false">Т-образный узел</button>
+      <button type="button" class="view-button" data-view="space" aria-pressed="false">Космос и робохабы</button>
+      <a class="view-button plan-page-link" href="districts.html">Районы</a>
+      <a class="view-button plan-page-link" href="metallurgy.html">Металлургия</a>
+      <a class="view-button plan-page-link" href="build.html">Застройка</a>
+      <a class="view-button plan-page-link" href="rail-lab.html">Железная дорога</a>
+    </nav>
+    <div id="network-view">
+    <nav class="phases" aria-label="Этапы строительства">
+      <div class="phase-buttons" id="phases"></div>
+    </nav>
+    <div class="workspace">
+      <section class="map-panel" aria-label="Карта районов">
+        <div class="map-head"><span class="map-title">КАРТА РАЙОНОВ</span><label class="district-picker">Перейти к району<select id="district-select"></select></label><span id="map-count" class="map-count"></span></div>
+        <div class="map-modes">
+          <div class="map-mode-buttons" aria-label="Слой карты">
+            <button type="button" class="button" id="fleet-mode" aria-pressed="true">Все поезда</button>
+            <button type="button" class="button" id="district-mode" aria-pressed="false">Поставки района</button>
+            <button type="button" class="button" id="item-mode" aria-pressed="false">Предметы</button>
+          </div>
+          <label class="district-picker" id="route-picker">Линия<select id="route-select"></select></label>
+          <label class="layer"><input id="flows" type="checkbox" checked><span class="switch" aria-hidden="true"></span> Стрелки и подписи</label>
+        </div>
+        <section class="catalog-picker" id="catalog-picker" aria-label="Поиск по предметам" hidden>
+          <div class="catalog-filters">
+            <label>Предмет или жидкость<input type="search" id="catalog-search" placeholder="Например, сталь или iron stick" autocomplete="off"></label>
+            <label>Категория<select id="catalog-group"></select></label>
+            <label>Версия<select id="catalog-edition"><option value="space">Space Age</option><option value="base">Базовая Factorio</option></select></label>
+            <label class="catalog-on-map"><input type="checkbox" id="catalog-on-map"> Есть на карте</label>
+          </div>
+          <div class="catalog-results" id="catalog-results" aria-label="Найденные предметы"></div>
+          <div class="catalog-pages">
+            <span id="catalog-count" role="status"></span>
+            <button type="button" class="button" id="catalog-prev">Назад</button>
+            <button type="button" class="button" id="catalog-next">Дальше</button>
+          </div>
+        </section>
+        <div class="map-dispatch" id="map-dispatch" aria-live="polite">
+          <strong id="map-fleet-total"></strong><p id="map-fleet-summary"></p>
+          <button type="button" class="button" id="jump-calculator" hidden>Расчёт линии</button>
+          <button type="button" class="button" id="jump-item" hidden>Рецепты и применение</button>
+        </div>
+        <div class="viewport" id="viewport" tabindex="0" aria-label="Карта. Нажмите плюс или минус для масштаба.">
+          <div class="stage" id="stage">
+            <canvas id="map" width="1720" height="1190" aria-hidden="true"></canvas>
+            <div id="districts"></div>
+            <div id="flow-labels" aria-label="Подписи грузов выбранного района"></div>
+          </div>
+        </div>
+        <div class="zoom" aria-label="Масштаб карты">
+          <button type="button" id="zoom-in" aria-label="Увеличить">+</button>
+          <button type="button" id="fit" aria-label="Показать всю карту">⌗</button>
+          <button type="button" id="zoom-out" aria-label="Уменьшить">−</button>
+        </div>
+        <div class="map-foot"><div class="flow-key" id="map-flow-key"></div><span class="live"><i></i><span id="save-status" role="status">Локальный план</span></span></div>
+      </section>
+      <section class="item-inspector" id="item-inspector" aria-labelledby="item-title" hidden>
+        <header class="item-head">
+          <div id="item-large-icon"></div>
+          <div><p class="eyebrow" id="item-kind"></p><h2 id="item-title" tabindex="-1"></h2><p id="item-meta"></p></div>
+          <a id="item-wiki" target="_blank" rel="noopener noreferrer">Открыть в Factorio Wiki</a>
+        </header>
+        <div class="item-districts">
+          <section><h3>Где производится на карте</h3><div id="item-produces"></div></section>
+          <section><h3>Где нужен на карте</h3><div id="item-needs"></div></section>
+          <section><h3>Как перевозится</h3><div id="item-transports"></div></section>
+        </div>
+        <div class="item-recipes">
+          <section><h3>Из чего и как получить</h3><div id="item-recipes"></div></section>
+          <section><h3>В каких рецептах нужен</h3><div id="item-uses"></div></section>
+        </div>
+        <p class="catalog-credit">Данные рецептов из <a href="https://github.com/factoriolab/factoriolab">FactorioLab</a> · <a href="catalog-license.txt">Лицензия данных</a>. Иконки загружаются с <a href="https://wiki.factorio.com/Factorio:Copyrights">официальной Factorio Wiki</a>, изображения принадлежат Wube Software.</p>
+      </section>
+      <section class="fleet-section" id="fleet-section" aria-labelledby="fleet-title">
+        <div class="fleet-heading">
+          <div><p class="eyebrow">ДИСПЕТЧЕРСКАЯ</p><h2 id="fleet-title">Сколько поездов и куда</h2><p>План для состава 1–3. Выбери номер на карте или в ведомости. Данные в калькуляторе примерные, их можно заменить замерами.</p></div>
+          <div class="fleet-stat"><b id="fleet-total"></b><span>Выделенные составы<br>на выбранном этапе</span></div>
+        </div>
+        <div class="fleet-detail" id="fleet-detail" hidden>
+          <div>
+            <p class="eyebrow" id="fleet-detail-id"></p><h3 id="fleet-detail-title"></h3>
+            <p id="fleet-stops"></p><p id="fleet-schedule"></p><p id="fleet-note"></p>
+          </div>
+          <fieldset id="fleet-calculator">
+            <legend>Расчёт для выбранной линии</legend>
+            <label id="fleet-rate-label">Расход в минуту<input id="fleet-rate" type="number" min="0" step="any"></label>
+            <label>Полный оборот, мин<input id="fleet-minutes" type="number" min="0.1" step="any"></label>
+            <label id="fleet-batch-label">Груз за рейс<input id="fleet-batch" type="number" min="1" step="1"></label>
+            <p id="fleet-result" aria-live="polite"></p>
+          </fieldset>
+        </div>
+        <div class="table-scroll" tabindex="0" aria-label="Ведомость поездов">
+          <table class="fleet-table">
+            <thead><tr><th scope="col">Линия и груз</th><th scope="col">Откуда</th><th scope="col">Куда</th><th scope="col">Партия</th><th scope="col">Расход / оборот</th><th scope="col">Составы</th></tr></thead>
+            <tbody id="fleet-rows"></tbody>
+          </table>
+        </div>
+        <p class="fleet-footnote">Начни с линий первого этапа. Для малых грузов можно добавить один общий сервисный поезд, затем проверить, хватает ли его времени на все остановки. Расчёт выделенного парка округляет вверх расход за полный оборот, делённый на полезную партию. Перед увеличением лимита проверь, целиком ли помещается ожидающий состав вне магистрали.</p>
+      </section>
+      <aside class="district-drawer" id="district-drawer" aria-labelledby="drawer-title" hidden>
+        <header class="drawer-header">
+          <div><p class="eyebrow" id="drawer-kind"></p><h2 id="drawer-title" tabindex="-1"></h2></div>
+          <button type="button" class="button drawer-close" id="drawer-close" aria-label="Закрыть панель района">×</button>
+        </header>
+        <div class="drawer-body" id="drawer-body" tabindex="0" aria-label="Ресурсы и постройки района">
+          <div class="drawer-fields" id="drawer-fields"></div>
+        </div>
+        <footer class="drawer-footer"><button type="button" class="button" id="drawer-full">Полная карточка и связи</button><button type="button" class="button" id="drawer-space" hidden>План платформы</button><a class="button plan-page-link" id="drawer-metal" href="metallurgy.html" hidden>Карта металлургии</a></footer>
+      </aside>
+      <section class="inspector" id="inspector" aria-labelledby="inspector-title">
+        <p class="eyebrow" id="inspector-kind"></p><h2 id="inspector-title" tabindex="-1"></h2>
+        <a class="district-detail-link" id="inspector-metal" href="metallurgy.html" hidden>Открыть карту металлургии →</a>
+        <div class="district-columns" id="district-columns"></div>
+        <div class="district-bottom"><div><h3>Проверка перед расширением</h3><p id="district-check"></p></div><div><h3>Поставки по сети</h3><div id="district-links"></div></div></div>
+      </section>
+    </div>
+    <section class="below" aria-label="Рекомендации к этапу">
+      <div class="notes"><p class="eyebrow">ПОРЯДОК СТРОИТЕЛЬСТВА</p><h2 id="phase-title"></h2><ol id="phase-notes"></ol></div>
+      <div class="legend"><p class="eyebrow">УСЛОВНЫЕ ОБОЗНАЧЕНИЯ</p><div id="legend"></div><p class="legend-caption">В режиме «Все поезда» номера на карте соответствуют ведомости. В режиме района голубые стрелки входят, янтарные выходят, штриховая линия показывает дронов. Выбери «Вся сеть», чтобы увидеть и будущие линии.</p></div>
+      <div class="notes terrain-notes"><p class="eyebrow">ПЕРЕНОС НА СВОЮ КАРТУ</p><h2>Привязывай коридоры к местности</h2><ol id="terrain-notes"></ol></div>
+    </section>
+    </div>
+    <section class="blueprint-section" id="detail-view" hidden aria-labelledby="detail-title">
+      <div class="blueprint-head">
+        <div><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-description"></p></div>
+        <button class="button" type="button" id="detail-size" aria-pressed="false">Увеличить схему</button>
+      </div>
+      <div class="blueprint-scroll" tabindex="0" aria-label="Прокручиваемая схема железной дороги">
+        <div class="blueprint-stage" id="detail-stage">
+          <canvas id="detail-map" aria-hidden="true"></canvas>
+          <div id="detail-markers"></div>
+        </div>
+      </div>
+      <div class="rail-legend"><span><i class="key-chain"></i> Цепной сигнал</span><span><i class="key-regular"></i> Обычный сигнал</span><span><i class="key-turnout"></i> Стрелка</span><span><i class="key-stop"></i> Остановка</span><span><i class="key-route"></i> Направление движения</span></div>
+      <div class="rail-guide">
+        <section><p class="eyebrow">ТОЧКИ НА СХЕМЕ</p><div id="detail-steps"></div></section>
+        <section class="rail-instruction" aria-live="polite"><p class="eyebrow" id="point-kind"></p><h3 id="point-title"></h3><div id="point-text"></div></section>
+      </div>
+    </section>
+    <section class="space-plan" id="space-view" hidden aria-labelledby="space-title">
+      <div class="space-head">
+        <div><p class="eyebrow">SPACE AGE / ОРБИТАЛЬНАЯ ЛОГИСТИКА</p><h2 id="space-title">Грузовая платформа и колонии</h2><p>Начни с орбиты Наувиса. Затем открой первый перелёт и проверь доставку в обе стороны.</p></div>
+        <label class="space-select">Пункт назначения<select id="planet-select"></select></label>
+      </div>
+      <div class="space-route" aria-label="Маршрут снабжения колонии">
+        <div class="space-stop"><strong>Робохаб Наувиса</strong><span>Поезд → сундуки → логистические роботы</span></div>
+        <div class="space-transfer"><span aria-hidden="true">→</span> Ракета</div>
+        <div class="space-stop orbital"><strong>Орбитальная платформа</strong><span>Хаб, грузовые отсеки и расписание</span></div>
+        <div class="space-transfer"><span aria-hidden="true">→</span> Капсула</div>
+        <div class="space-stop target"><strong id="planet-name"></strong><span>Посадочная площадка → склад → местные потребители</span></div>
+      </div>
+      <p class="space-return"><span aria-hidden="true">←</span> Обратный груз поднимает местная ракета. Платформа везёт его на Наувис и сбрасывает на грузовую площадку.</p>
+      <div class="space-manifest" aria-live="polite">
+        <div><h3>На первый рейс</h3><ul id="planet-in"></ul></div>
+        <div><h3>Обратно на Наувис</h3><ul id="planet-out"></ul></div>
+        <div><h3>На поверхности</h3><p id="planet-check"></p></div>
+      </div>
+      <div class="space-build">
+        <section>
+          <p class="eyebrow">ПЛАН ПЛАТФОРМЫ</p><h3>Компоновка сверху</h3>
+          <div class="ship-diagram" aria-label="Подсистемы платформы">
+            <p class="ship-axis">↑ Нос · направление полёта</p>
+            <button type="button" class="ship-module ship-front" data-module="defense">Турели и коллекторы</button>
+            <button type="button" class="ship-module" data-module="power">Солнечные панели</button>
+            <button type="button" class="ship-module" data-module="processing">Дробилки и патроны</button>
+            <button type="button" class="ship-module" data-module="hub">Хаб и грузовые отсеки</button>
+            <button type="button" class="ship-module" data-module="fuel">Два контура топлива</button>
+            <button type="button" class="ship-module ship-tail" data-module="thruster">Двигатели на корме</button>
+          </div>
+          <p class="module-note" id="module-note" aria-live="polite"></p>
+        </section>
+        <section>
+          <p class="eyebrow">ЗАПУСК И РЕЙС</p><h3>Порядок строительства</h3>
+          <ol class="space-steps">
+            <li>Запусти стартовый набор платформы с Наувиса. Дострой основание, солнечные панели, ленты, коллектор и дробилки. Выпусти космическую науку для исследований маршрута.</li>
+            <li>Подготовь движок, два независимых контура жидкостей, патроны, турели и ремонтные наборы. До перелёта проверь подачу патронов к носу, запас обеих жидкостей и отвод лишних обломков.</li>
+            <li>В хабе платформы укажи планету-источник для каждого груза. На шахте включи автозапросы от платформы. Для небольшого пробного груза можно уменьшить минимальную партию или отправить смешанную ракету вручную.</li>
+            <li>Настрой график «Наувис → выбранная планета → Наувис». Укажи, где разрешена выгрузка. На посадочных площадках задай запросы на нужные грузы. На первых рейсах наблюдай за расходом боеприпасов и ожиданием загрузки.</li>
+            <li>Игрок поднимается отдельным запуском, а оборудование и расходники доставляются грузовыми рейсами. Для обратного подъёма на платформу с колонии понадобится местная ракета.</li>
+          </ol>
+        </section>
+      </div>
+      <section class="space-robots">
+        <div class="space-robots-head"><p class="eyebrow">ЛОГИСТИКА НА ПОВЕРХНОСТИ</p><h3>Два потока внутри робохаба</h3></div>
+        <div class="robot-lanes">
+          <div><h4>Экспорт</h4><p>Вагон → манипуляторы → красные сундуки выдачи → логистические роботы → ракетная шахта. Роботы подают груз заявки платформы. Компоненты самой ракеты идут в отдельные буферы.</p></div>
+          <div><h4>Импорт</h4><p>Посадочная площадка → сортировка манипуляторами или логистическими роботами → местные синие сундуки запроса либо погрузка в поезд. На одну планету ставится одна посадочная площадка. Грузовые отсеки и отвод груза помогают избежать заполнения.</p></div>
+        </div>
+        <p>Покрой склад и пункты передачи оранжевой зоной робопортов. Разнеси далёкие цехи по отдельным сетям и передавай грузы между хабами поездами. Строительные роботы обслуживают постройки, а логистические перевозят предметы внутри сети.</p>
+        <button type="button" class="button" id="show-robocargo">Робохаб на общей карте</button>
+      </section>
+      <p class="plan-sources"><a href="https://wiki.factorio.com/Space_platform">Платформы и расписание</a> · <a href="https://wiki.factorio.com/Cargo_landing_pad">Грузовая площадка</a> · <a href="https://wiki.factorio.com/Logistic_network">Робосети</a> · <a href="https://factorio.com/game/content-space-age">Планеты Space Age</a></p>
+    </section>
+    <section class="supply-section" aria-labelledby="supply-title">
+      <div class="supply-head">
+        <div><p class="eyebrow">ПРОИЗВОДСТВО И СНАБЖЕНИЕ</p><h2 id="supply-title">Кому что везти</h2><p>Базовые рецепты Factorio 2.x без модов. В таблице указано, что подвозить в район и что собирать на месте.</p></div>
+        <label class="supply-filter">Найти ресурс или район<input type="search" id="supply-search" placeholder="Например, уголь" autocomplete="off"></label>
+      </div>
+      <div class="table-scroll" tabindex="0" aria-label="Таблица поставок">
+        <table class="supply-table">
+        <thead><tr><th scope="col">Район</th><th scope="col">Приходит</th><th scope="col">Что построить</th><th scope="col">Уходит</th></tr></thead>
+          <tbody id="supply-table"></tbody>
+        </table>
+      </div>
+      <p class="empty-supply" id="supply-empty" hidden>По этому запросу ничего не нашлось.</p>
+      <div class="expansion" id="expansion"></div>
+      <section class="bottlenecks">
+        <p class="eyebrow">ДИАГНОСТИКА</p><h2>Что проверить, когда фабрика упирается</h2>
+        <dl>
+          <div><dt>Поезда ждут на магистрали</dt><dd>Посмотри, освобождается ли станционный карман и помещается ли состав между выходным сигналом и следующей стрелкой. Лимит станции не должен превышать число мест ожидания, включая саму остановку. Цепной сигнал ставь до конфликта, обычный — после.</dd></div>
+          <div><dt>Потребитель недополучает груз</dt><dd>Сравни расход за минуту с полезным грузом рейса, делённым на время полного оборота с погрузкой и ожиданием. Например, 4 000 руды за 5 минут дают до 800 руды/мин у состава, если добыча и ленты успевают.</dd></div>
+          <div><dt>Новый состав приехал, а разгрузка полная</dt><dd>Открывай остановку по свободному месту под полный состав. Для погрузки считай запас на каждый вагон. Учитывай уже зарезервированные поезда — изменение лимита не отменяет их рейс.</dd></div>
+          <div><dt>Закончились пластик или зелёные схемы</dt><dd>Проследи расход от новой науки до исходных ресурсов. Пластик требует газа и угля. Синие схемы сильно нагружают зелёные, а зелёные — медь. Раздели буферы или подачу до того, как дублировать автоматы.</dd></div>
+          <div><dt>Роботы и насосы выключаются</dt><dd>Сначала проверь питание. Рядом с роботами оставь места для зарядки, а насосу, заправке и критичным манипуляторам обеспечь резерв для запуска сети.</dd></div>
+          <div><dt>Перекрёсток насыщен</dt><dd>Отдели въезд и ожидание у станций от сквозного движения. Используй южный обход для транзита на восток. Простой Т-узел можно позже поделить цепными сигналами на блоки по независимым траекториям.</dd></div>
+        </dl>
+      </section>
+      <p class="plan-sources"><a href="https://wiki.factorio.com/Tutorial:Train_signals">Сигналы</a> · <a href="https://wiki.factorio.com/Train_stop">Остановки</a> · <a href="https://wiki.factorio.com/Tutorial:Circuit_network_cookbook">Логическая сеть</a> · <a href="https://wiki.factorio.com/Oil_processing">Нефть</a> · <a href="https://wiki.factorio.com/Science_pack">Наука</a> · <a href="https://wiki.factorio.com/Logistic_network">Роботы</a> · <a href="https://wiki.factorio.com/Uranium_processing">Уран</a> · <a href="https://wiki.factorio.com/Tutorial:Nuclear_power">АЭС</a></p>
+    </section>
+  </main>
+</body>
+</html>

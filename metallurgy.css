@@ -1,0 +1,110 @@
+.metal-link { display: inline-block; color: var(--text); text-decoration: none; white-space: nowrap; }
+.metal-link:focus-visible, .metal-build a:focus-visible, .metal-scroll:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.metallurgy { max-width: 1540px; }
+.metal-panel { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin-bottom: 15px; overflow: hidden; }
+.metal-panel h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); letter-spacing: -.025em; }
+.metal-map-head { padding: 18px 20px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.metal-map-head p { width: 100%; margin: 0; color: var(--muted); line-height: 1.45; }
+.metal-goods, .metal-legend { padding: 10px 20px 13px; display: flex; gap: 8px; flex-wrap: wrap; }
+.metal-good { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid #524e46; border-radius: 5px; color: var(--goods-color, var(--text)); background: #292722; font-size: 13px; }
+.metal-good:hover, .metal-good[aria-pressed="true"] { border-color: var(--goods-color, var(--amber)); background: #38352e; }
+.metal-icon { width: 21px; height: 21px; object-fit: contain; flex: 0 0 auto; }
+.metal-scroll { overflow: auto; border-block: 1px solid var(--line); background: #2a2722; }
+.metal-map { position: relative; min-width: 980px; max-width: 1420px; margin-inline: auto; }
+.metal-map canvas { display: block; width: 100%; height: auto; }
+.metal-node { position: absolute; transform: translate(-50%, -50%); display: grid; gap: 4px; width: 143px; min-height: 54px; padding: 7px; color: var(--text); text-align: left; background: #2f2c27; border: 1px solid #6b6559; border-left: 3px solid var(--node-color); border-radius: 5px; box-shadow: 0 4px 8px #1119; }
+.metal-node small { color: var(--node-color); font: 700 9px var(--mono); }
+.metal-node strong { font-size: 13px; line-height: 1.15; }
+.metal-node:hover, .metal-node[aria-pressed="true"] { border-color: var(--node-color); background: #413d35; }
+.metal-node[aria-pressed="true"] { box-shadow: 0 0 0 3px #f4cb796b; }
+.metal-node.future { border-style: dashed; }
+.metal-node.future, .metal-node.dim { opacity: .43; }
+.metal-node:hover, .metal-node[aria-pressed="true"] { opacity: 1; }
+.metal-legend { color: var(--muted); gap: 8px 18px; font-size: 13px; }
+.metal-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.metal-legend i { width: 13px; height: 6px; background: #c3c0ba; }
+.metal-legend i.metal-legend-flow { background: #ffc18f; clip-path: polygon(0 26%, 65% 26%, 65% 0, 100% 50%, 65% 100%, 65% 74%, 0 74%); }
+.metal-legend i.metal-legend-power { height: 0; width: 18px; border-top: 2px dotted #e5cb72; background: none; }
+.metal-legend i.metal-legend-chain { width: 9px; height: 9px; transform: rotate(45deg); background: #8be5ff; }
+.metal-legend i.metal-legend-regular { width: 9px; height: 9px; border-radius: 50%; background: #aedb8b; }
+.metal-inspector { display: grid; grid-template-columns: minmax(230px, .75fr) 1.35fr; gap: 22px; padding: 20px; }
+.metal-inspector ul { padding-left: 20px; margin: 0; line-height: 1.55; }
+.metal-inspector li + li { margin-top: 6px; }
+.metal-node-line { margin: 10px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); font-size: 13px; }
+.yard-head { padding-top: 2px; padding-bottom: 12px; }
+.yard-stage { position: relative; min-width: 970px; width: 100%; margin-inline: auto; }
+.yard-stage.enlarged { width: 145%; min-width: 1380px; }
+.yard-stage canvas { display: block; width: 100%; height: auto; }
+.yard-stop { position: absolute; transform: translate(-50%, -50%); padding: 5px 10px; white-space: nowrap; border: 1px solid #676154; border-radius: 5px; background: #2d2a24; color: var(--station-color); font-weight: 650; font-size: clamp(13px, 1.25vw, 15px); }
+.yard-stop:hover, .yard-stop[aria-pressed="true"] { border-color: var(--station-color); background: #403c35; }
+.yard-stop[aria-pressed="true"] { box-shadow: 0 0 0 2px #c7e9ae42; }
+.yard-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--muted); font-size: 13px; }
+.yard-picker select { min-width: 170px; padding: 6px; border: 1px solid #605b50; border-radius: 5px; background: #2a2823; color: var(--text); font: inherit; }
+.yard-legend { border-bottom: 1px solid var(--line); }
+.yard-legend i.yard-key-station { width: 11px; height: 8px; background: #fac88a; }
+.yard-legend i.yard-key-bins { width: 8px; height: 8px; background: #c5b07b; }
+.yard-info { padding: 13px 20px; }
+.yard-info h3, .yard-signal-list h4 { margin: 0; font-size: 15px; }
+.yard-info p, .yard-signal-list p { margin: 5px 0 0; color: #c0bcb3; font-size: 14px; line-height: 1.45; }
+.yard-signal-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 8px; padding: 0 20px 16px; }
+.yard-signal-list section { border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; background: #2a2823; }
+.metal-calculator { scroll-margin-top: 14px; }
+.metal-calc-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px; }
+.metal-calc-head p, .metal-calc-note { color: var(--muted); line-height: 1.45; margin: 8px 0 0; }
+.metal-electric-label { color: #bfbab1; align-self: center; font: 700 13px var(--mono); }
+.metal-calc-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.metal-table input { border: 1px solid #605b50; border-radius: 5px; background: #2a2823; color: var(--text); padding: 7px; font: inherit; }
+.metal-table-scroll { overflow: auto; }
+.metal-table { border-collapse: collapse; width: 100%; min-width: 665px; text-align: left; font-variant-numeric: tabular-nums; }
+.metal-table th, .metal-table td { border-top: 1px solid var(--line); padding: 10px 16px; }
+.metal-table thead th { color: var(--muted); font-size: 13px; }
+.metal-table tbody th span { display: flex; gap: 7px; align-items: center; font-weight: 600; }
+.metal-table input { width: 88px; }
+.metal-calc-note { padding: 0 20px; font-size: 14px; }
+.metal-trains { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; padding: 16px 20px 20px; }
+.metal-trains p { border: 1px solid var(--line); border-radius: 6px; margin: 0; padding: 10px 12px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.metal-trains strong { display: block; margin-bottom: 4px; color: var(--text); font-size: 14px; }
+.metal-trains .metal-warning { border-color: #9c7040; }
+.metal-build, .metal-build-section { scroll-margin-top: 14px; }
+.metal-build-head, .metal-build-section { padding: clamp(16px, 2.4vw, 26px); }
+.metal-build-section { border-top: 1px solid var(--line); }
+.metal-build h3 { margin: 0; font-size: clamp(1.17rem, 2.6vw, 1.48rem); }
+.metal-build h4 { margin: 0; font-size: 15px; }
+.metal-build p:not(.eyebrow) { margin: 7px 0 0; line-height: 1.53; color: #c0bcb3; }
+.metal-build-links { display: flex; flex-wrap: wrap; gap: 7px 18px; margin-top: 13px; font-size: 14px; }
+.metal-build-links a { color: var(--amber); text-underline-offset: 3px; }
+.metal-detail-scroll { border: 1px solid #4c473e; border-radius: 7px; margin-top: 14px; padding: 12px; }
+.metal-signal-diagram { display: grid; grid-template-columns: repeat(2, 1fr 1.25fr) 1fr 1.25fr 1fr; gap: 7px; align-items: stretch; min-width: 760px; }
+.metal-signal-point, .metal-signal-segment { display: grid; place-content: center; text-align: center; padding: 7px; min-height: 62px; font: 650 12px/1.35 var(--mono); }
+.metal-signal-point { border: 1px solid currentColor; border-radius: 5px; }
+.metal-signal-point b { font-size: 17px; }
+.metal-signal-point.chain { color: #8be5ff; background: #223b3e; }
+.metal-signal-point.regular { color: #c0e79a; background: #3a362f; }
+.metal-signal-segment { color: #e4d7b8; background: #37362a; border-block: 2px solid #817862; }
+.metal-signal-segment.stop { color: #ffcc8f; min-width: 145px; background: #3b3024; border-color: #b1804e; }
+.metal-signal-segment small { display: block; margin-top: 3px; }
+.metal-install-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin-top: 14px; }
+.metal-install-grid > section { border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px; background: #272420; font-size: 14px; }
+.metal-build p.metal-build-note { margin-top: 13px; font-size: 14px; }
+.metal-wagon-diagram { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 12px; min-width: 620px; text-align: center; font: 650 12px/1.35 var(--mono); }
+.metal-wagon-diagram > * { padding: 7px; }
+.metal-train-car, .metal-loco { border-radius: 4px; background: #4a5353; border-block: 3px solid #b8b5ae; color: #eef4ed; }
+.metal-loco { background: #684636; border-block-color: #b88165; }
+.metal-stop-tile, .metal-bin, .metal-belt-tile { border-radius: 4px; background: #393523; color: #ffda98; }
+.metal-bin { background: #3f3d38; color: #e1ebe4; }
+.metal-belt-tile { background: #3a3b2c; border: 1px solid #756946; }
+.metal-furnace-layout { display: grid; grid-template-columns: minmax(190px, 245px) minmax(0, 1fr); gap: 13px; margin-top: 14px; }
+.metal-furnace-layout .metal-install-grid { margin-top: 0; }
+.metal-furnace-section { display: grid; align-self: start; gap: 2px; grid-template-rows: 1fr 1fr 3fr 1fr 1fr 1fr 3fr 1fr 1fr; border: 1px solid var(--line); padding: 8px; border-radius: 6px; background: #2d2a24; }
+.metal-furnace-row { display: grid; place-items: center; text-align: center; padding: 4px 5px; font: 650 12px/1.25 var(--mono); border-radius: 3px; color: #cdc9c1; }
+.metal-furnace-row.machine { background: #423f39; border: 1px solid #7e7768; color: #f0eee3; }
+.metal-furnace-row.raw { background: #303f4b; color: #bae2ff; }
+.metal-furnace-row.belt { background: #3b392b; color: #efda83; }
+.metal-stops { margin-top: 15px; }
+.metal-stops tbody th { color: var(--amber); }
+@media (max-width: 680px) {
+  .metallurgy .intro { align-items: start; flex-direction: column; gap: 12px; }
+  .metal-inspector { grid-template-columns: 1fr; gap: 15px; }
+  .metal-furnace-layout { grid-template-columns: 1fr; }
+  .metal-furnace-section { max-width: 320px; }
+}
