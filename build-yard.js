@@ -23,18 +23,18 @@
 
   // три пути сверху вниз; станции — по ресурсу, погрузка в восточном конце
   const lines = [
-    { id: "L1", title: "Путь 1 · плиты и жидкости", items: ["copper-plate", "stone-brick", "iron-ore", "water", "lubricant"], load: [] },
+    { id: "L1", title: "Путь 1 · плиты и жидкости", items: ["copper-plate", "stone-brick", "concrete", "water", "lubricant"], load: [] },
     { id: "L2", title: "Путь 2 · металл и двигатели", items: ["iron-plate", "steel-plate", "stone", "engine-unit", "electric-engine-unit"], load: ["Рельсы +"] },
     { id: "L3", title: "Путь 3 · схемы", items: ["electronic-circuit", "advanced-circuit", "processing-unit", "battery"], load: ["Стройгрузы +"] }
   ];
   // ряды цехов: ряд 1 между путями 1 и 2, ряд 2 — между 2 и 3
   const rowsPlan = [
-    { id: "R1", above: "L1", below: "L2", blocks: ["Шестерни, трубы, кабель", "Ленты и манипуляторы", "Бетон и засыпка", "Ядерное и ракетное", "Железобетон", "Надземные рельсы"] },
+    { id: "R1", above: "L1", below: "L2", blocks: ["Шестерни, трубы, кабель", "Ленты и манипуляторы", "Засыпка", "Ядерное и ракетное", "Железобетон", "Надземные рельсы"] },
     { id: "R2", above: "L2", below: "L3", blocks: ["Железные пруты", "Трубы, помпы, резервуары", "Станции, светофоры, составы", "Сундуки", "Здания производства",
       "Комбинаторы, лампы, дисплеи", "Опоры, подстанции, накопители", "Рельсы"] }
   ];
   // полуфабрикаты: на какую сторону своего ряда цех кладёт ленту
-  const outSide = { "iron-gear-wheel": "below", pipe: "below", "copper-cable": "below", "iron-stick": "above", concrete: "above" };
+  const outSide = { "iron-gear-wheel": "below", pipe: "below", "copper-cable": "below", "iron-stick": "above" };
   const direct = { "refined-concrete": "манипулятор из соседнего цеха", "decider-combinator": "внутри цеха" };
 
   const colors = {

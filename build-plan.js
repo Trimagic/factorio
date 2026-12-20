@@ -78,20 +78,22 @@ const buildPlan = {
     inputs: [
       { station: "Железная руда −", item: "iron-ore", rate: 5367, via: "Л01" },
       { station: "Медная руда −", item: "copper-ore", rate: 3420, via: "Л02" },
-      { station: "Камень −", item: "stone", rate: 846.4, via: "Л04" }
+      { station: "Камень −", item: "stone", rate: 846.4, via: "Л04" },
+      { station: "Прибрежный насос", item: "water", rate: 150, via: "1 насос — на бетон" }
     ],
     blocks: [
       { title: "Железо", machine: "electric-furnace", count: 144, uses: [["iron-ore", 5365.4]], makes: [["iron-plate", 5365.4]], note: "ряды по 10 печей, 375 плит/мин с ряда" },
       { title: "Сталь", machine: "electric-furnace", count: 70, uses: [["iron-plate", 2624]], makes: [["steel-plate", 524.8]], note: "5 железа → 1 сталь, 16 сек" },
       { title: "Медь", machine: "electric-furnace", count: 92, uses: [["copper-ore", 3420]], makes: [["copper-plate", 3420]], note: "отдельная линия и разгрузка" },
-      { title: "Кирпич", machine: "electric-furnace", count: 12, uses: [["stone", 846.4]], makes: [["stone-brick", 423.2]], note: "2 камня → 1 кирпич" }
+      { title: "Кирпич", machine: "electric-furnace", count: 12, uses: [["stone", 846.4]], makes: [["stone-brick", 423.2]], note: "2 камня → 1 кирпич" },
+      { title: "Бетон", machine: "assembling-machine-2", count: 1, uses: [["stone-brick", 7.5], ["iron-ore", 1.5], ["water", 150]], makes: [["concrete", 15]], note: "у буфера кирпича: 5 кирпичей + 1 руда + 100 воды → 10 бетона за 10 сек, до 45/мин с автомата; руда — отводом с разгрузки Л01" }
     ],
     outputs: [
       { station: "Железные плиты +", items: [["iron-plate", 2741.4]], to: "Микросхемы 1 363, оборона 428, стройсклад 388,4, наука 335, механика 181,2, роботы 18, НПЗ 16,4, арсенал 10,7, уран 0,3" },
       { station: "Медные плиты +", items: [["copper-plate", 3420]], to: "Микросхемы 2 479, механика 820, наука 45, оборона 42, верфь 18,8, стройсклад 10,2" },
       { station: "Сталь +", items: [["steel-plate", 524.8]], to: "стройсклад 197,5, механика 127,3, наука 108, верфь 36, оборона 25, роботы 21, арсенал 10" },
-      { station: "Кирпич +", items: [["stone-brick", 423.2]], to: "наука 250, оборона 160, стройсклад 13,2" },
-      { station: "Руда для бетона", items: [["iron-ore", 1.5]], to: "Стройсклад, вагон по запросу" }
+      { station: "Кирпич +", items: [["stone-brick", 415.7]], to: "наука 250, оборона 160, стройсклад 5,7" },
+      { station: "Бетон +", items: [["concrete", 15]], to: "Стройсклад: железобетон 10, ядерное 3,2, дороги 1,8 · по запросу партией" }
     ],
     order: ["Железо: первые 2 ряда по 10 печей у разгрузки Л01.","Медь — такой же блок у разгрузки Л02.","Сталь отдельным рядом из железных плит, кирпич — 11 печей в конце.","Выходы — в буфер перед погрузкой, микросхемам — прямой лентой."]
   },
@@ -122,9 +124,9 @@ const buildPlan = {
       { station: "Схемы −", item: "advanced-circuit", rate: 5.8, via: "Л10, вагон по запросу" },
       { station: "Двигатели −", item: "engine-unit", rate: 2.1, via: "из механики, по запросу" },
       { station: "Схемы −", item: "battery", rate: 0.4, via: "Л10, тот же вагон по запросу" },
-      { station: "Кирпич −", item: "stone-brick", rate: 13.2, via: "с плавки" },
-      { station: "Кирпич −", item: "iron-ore", rate: 1.5, via: "руда с плавки, вагон по запросу" },
-      { station: "Жидкости −", item: "water", rate: 200, via: "цистерна с НПЗ по запросу" },
+      { station: "Кирпич −", item: "stone-brick", rate: 5.7, via: "с плавки" },
+      { station: "Бетон −", item: "concrete", rate: 15, via: "с плавки, по запросу партией" },
+      { station: "Жидкости −", item: "water", rate: 50, via: "цистерна с НПЗ по запросу" },
       { station: "Схемы −", item: "processing-unit", rate: 0.4, via: "по запросу" },
       { station: "Двигатели −", item: "electric-engine-unit", rate: 0.4, via: "из механики, по запросу" }
     ],
@@ -139,7 +141,7 @@ const buildPlan = {
       { title: "Здания производства", machine: "assembling-machine-2", count: 13, uses: [["steel-plate", 7.18], ["electronic-circuit", 6.38], ["iron-gear-wheel", 12.48], ["iron-plate", 15.28], ["advanced-circuit", 2.75], ["stone-brick", 5.63], ["pipe", 2.95], ["stone", 0.71]], makes: [["assembling-machine-2", 0.47], ["electric-mining-drill", 0.83], ["electric-furnace", 0.55], ["chemical-plant", 0.04], ["oil-refinery", 0.01], ["pumpjack", 0.07], ["lab", 0.04], ["offshore-pump", 0.01], ["boiler", 0.14], ["steam-engine", 0.27]], note: "сборщик 1 — промежуточный для сборщика 2; печь из камня — для бойлеров" },
       { title: "Комбинаторы, лампы, дисплеи", machine: "assembling-machine-2", count: 7, uses: [["copper-cable", 3.7], ["electronic-circuit", 2.63], ["iron-plate", 0.6], ["advanced-circuit", 0.04], ["decider-combinator", 0.1]], makes: [["arithmetic-combinator", 0.08], ["decider-combinator", 0.27], ["constant-combinator", 0.17], ["small-lamp", 0.33], ["selector-combinator", 0.02], ["power-switch", 0.02], ["display-panel", 0.17]], note: "провода в 2.0 не нужны; 0,1 решающего комбинатора/мин уходит в селекторные" },
       { title: "Сундуки", machine: "assembling-machine-2", count: 7, uses: [["iron-plate", 4], ["steel-plate", 8], ["electronic-circuit", 2], ["advanced-circuit", 0.67]], makes: [["iron-chest", 0.5], ["steel-chest", 0.33], ["passive-provider-chest", 0.25], ["requester-chest", 0.25], ["storage-chest", 0.1], ["buffer-chest", 0.03], ["active-provider-chest", 0.03]], note: "логистические сундуки — после робототехники" },
-      { title: "Бетон и засыпка", machine: "assembling-machine-2", count: 2, uses: [["stone-brick", 7.5], ["iron-ore", 1.5], ["water", 150], ["stone", 50]], makes: [["concrete", 15], ["landfill", 1]], note: "бетон: 1 900 на шахту, реактор, центрифуги и площадку, 1 100 на дороги, 6 000 в железобетон" },
+      { title: "Засыпка", machine: "assembling-machine-2", count: 1, uses: [["stone", 50]], makes: [["landfill", 1]], note: "50 камня → 1 засыпка; бетон теперь делает «Плавка и сталь» и привозит поездом" },
       { title: "Ядерное и ракетное", machine: "assembling-machine-2", count: 7, uses: [["concrete", 3.17], ["steel-plate", 3.44], ["advanced-circuit", 1.17], ["iron-gear-wheel", 0.92], ["copper-plate", 3.42], ["pipe", 0.47], ["processing-unit", 0.35], ["electric-engine-unit", 0.33]], makes: [["centrifuge", 0.01], ["nuclear-reactor", 0.01], ["heat-exchanger", 0.01], ["steam-turbine", 0.01], ["heat-pipe", 0.07], ["rocket-silo", 0.01], ["cargo-landing-pad", 0.01]], note: "реактор, центрифуги, теплотрубы, шахта ракеты, грузовая посадочная площадка" },
       { title: "Железобетон", machine: "assembling-machine-2", count: 1, uses: [["concrete", 10], ["iron-stick", 4], ["steel-plate", 0.5], ["water", 50]], makes: [["refined-concrete", 5]], note: "15 сек на 10 штук, до 30/мин с автомата; 3 000 за 10 часов: 2 600 на надземные рельсы, 400 на полы станций" },
       { title: "Надземные рельсы", machine: "assembling-machine-2", count: 2, uses: [["refined-concrete", 4.33], ["rail", 0.13], ["steel-plate", 1.5]], makes: [["rail-ramp", 0.02], ["rail-support", 0.13]], note: "Space Age: 10 пандусов и 80 опор за 10 часов — на 4–5 эстакад над кольцом; по автомату на предмет" }
@@ -287,7 +289,7 @@ const buildPlan = {
       { station: "Сера +", items: [["sulfur", 15]], to: "Научный центр · Л25" },
       { station: "Ракетное топливо +", items: [["rocket-fuel", 10]], to: "Космопорт · Л19" },
       { station: "Взрывчатка +", items: [["explosives", 11], ["plastic-bar", 8]], to: "Арсенал · Л29" },
-      { station: "Вода и смазка +", items: [["water", 50], ["lubricant", 23.6]], to: "Стройсклад (бетон, синие ленты) · 2 цистерны одним рейсом по запросу" }
+      { station: "Вода и смазка +", items: [["water", 50], ["lubricant", 23.6]], to: "Стройсклад (железобетон, синие ленты) · 2 цистерны одним рейсом по запросу" }
     ],
     order: ["6 НПЗ, резервуары мазута, дизтоплива и газа — этап 1–2.","Пластик и сера с кислотой — сразу.","Переработки мазута и дизтоплива — с помпами по уровню резервуаров.","Этап 3: ещё 2 НПЗ, 1 химзавод на пластик, твёрдое и ракетное топливо."]
   },
