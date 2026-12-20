@@ -18,7 +18,7 @@
 | fleet-plan.js | 70 | Линии поездов и `fleetCount()` |
 | districts.html/.js/.css | 49/71/42 | Страница-сводка районов (таблица с якорями `#d-<id>`) |
 | build.html/.js/.css, build-plan.js | 39/411/115/462 | Застройка: граф блоков (SVG), выбор района через `location.hash` |
-| build-yard.html/.js/.css | — | Планировка стройсклада (SVG в клетках): раскладка `pockets`, `lanes`, `order` в начале build-yard.js, расходы из `buildPlan.build` |
+| build-yard.html/.js/.css | — | Планировка стройсклада (SVG в клетках): раскладка `lines` (пути и их ресурсы), `rowsPlan` (цеха по рядам), `outSide` (куда кладутся полуфабрикаты) в начале build-yard.js, расходы из `buildPlan.build` |
 | metallurgy.html/.js/.css | 192/346/110 | Металлургия: карта района, кнопки товаров, этапы, калькулятор печей |
 | metallurgy-yard.js | 292 | Схема двора станций (разгрузка/погрузка) с сигналами |
 | metallurgy-plan.js | 170 | Данные металлургии |

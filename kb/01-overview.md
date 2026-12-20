@@ -30,7 +30,7 @@
 | `/` | index.html | Общая карта районов на canvas (перетаскиваемые карточки, слои «Все поезда / Поставки района / Предметы»), диспетчерская (поезда, редактируемые расходы), каталог предметов, виды «Первый рейс», «Т-образный узел», «Космос и робохабы», раздел «Кому что везти» и «Диагностика» | district-plan, fleet-plan, item-data, item-routes, item-catalog, planner, rail-plan, space-plan |
 | `/districts` | districts.html | Сводка-таблица всех районов: что едет внутрь/наружу, поезда | district-plan, fleet-plan, districts |
 | `/build.html` | build.html | Застройка района: граф блоков зданий с потоками в минуту (SVG), навигация по районам через `#id` | district-plan, item-data, fleet-plan, build-plan, build |
-| `/build-yard.html` | build-yard.html | Схема планировки стройсклада: депо разгрузки, шина с остатком потока после каждого цеха, цеха в два ряда, склад роботов и погрузка; таблицы разгрузки, шины и роботов | item-data, build-plan, build-yard |
+| `/build-yard.html` | build-yard.html | Схема планировки стройсклада: три сквозных ж/д пути, своя станция 1–3 на каждый ресурс у его потребителей, два ряда цехов «улицами» с лентами по обе стороны, склад роботов и погрузка; таблицы разгрузки, лент и роботов | item-data, build-plan, build-yard |
 | `/metallurgy` | metallurgy.html | Металлургия: карта района, двор станций, сигналы, инструкция Л01, калькулятор печей | fleet-plan, metallurgy-plan, metallurgy, metallurgy-yard |
 | `/rail-lab` | rail-lab.html | Симулятор блоков и сигналов (4 сценария) + гайд по ж/д | rail-lab-plan, rail-lab-model, rail-lab |
 

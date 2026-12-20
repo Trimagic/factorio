@@ -17,7 +17,7 @@
 .yard-key i { width: 12px; height: 12px; border-radius: 2px; }
 .k-wagon { background: #6c6354; }
 .k-chest { background: #8d6fc8; }
-.k-under { border-top: 2px dashed #d0c8b8; height: 0 !important; }
+.k-signal { background: #e05a5a; }
 .k-robot { background: #cdb4f6; border-radius: 50% !important; }
 
 .yard-ground { fill: #1f1d19; }
@@ -66,3 +66,11 @@
 .yard-tables td:nth-child(3) { font-variant-numeric: tabular-nums; }
 
 @media (max-width: 1100px) { .yard-layout { grid-template-columns: 1fr; } .yard-info { position: static; } .yard-tables { grid-template-columns: 1fr; } }
+
+/* три пути */
+.yard-signal { fill: #e05a5a; }
+.yard-station-label { font: 700 11px Inter, sans-serif; fill: #ece8df; paint-order: stroke; stroke: #1f1d19; stroke-width: 3px; }
+.yard-station-label.load { fill: #ffb347; }
+.yard-store-box { fill: #2a2533; stroke: #6b5a8a; }
+.yard-seg.start { font-size: 9px; }
+.yard-line-tag { fill: #3a342a; stroke: #b7864c; }
