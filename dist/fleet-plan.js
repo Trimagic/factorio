@@ -3,13 +3,13 @@
 // Demand is balanced for 30 packs/min of red, green, blue, purple and yellow science (Factorio 2.0, no productivity).
 // Train: 1 locomotive + 3 cargo wagons. Round-trip times are initial examples, not measurements of a save.
 const fleetPlan = [
-  { id: "01", phase: 1, cargo: "Железная руда", from: "ore", to: "metal", payload: 6000, rate: 5361, minutes: 5, labelAt: "ore",
-    note: "5 361 руды/мин → железные плиты: 2 614 уходит на 523 стали, 2 696 плит — микросхемам, обороне, науке, стройскладу и остальным. 179 электробуров и 5 поездов. «Дальнее железо» — запасная шахта под то же имя станции." },
+  { id: "01", phase: 1, cargo: "Железная руда", from: "ore", to: "metal", payload: 6000, rate: 5367, minutes: 5, labelAt: "ore",
+    note: "5 367 руды/мин → железные плиты: 2 624 уходит на 525 стали, 2 741 плита — микросхемам, обороне, науке, стройскладу и остальным. 179 электробуров и 5 поездов. «Дальнее железо» — запасная шахта под то же имя станции." },
   { id: "02", phase: 2, cargo: "Медная руда", from: "copper", to: "metal", payload: 6000, rate: 3420, minutes: 5, labelAt: "copper",
     note: "3 420 медных плит/мин: 2 477 на кабель и аккумуляторы, 820 на конструкции малой плотности, остальное науке, обороне, верфи и стройскладу. 114 электробуров и 4 поезда." },
   { id: "03", phase: 2, cargo: "Уголь", from: "bulk", to: "oil", payload: 6000, rate: 336, minutes: 7, labelAt: "bulk",
     note: "336 угля/мин на НПЗ: 331 на пластик и 5,5 на взрывчатку. Остальной уголь — ТЭС (Л27), гранатам (Л28) и заправке." },
-  { id: "04", phase: 2, cargo: "Камень", from: "bulk", to: "metal", payload: 6000, rate: 840, minutes: 6, labelAt: "metal",
+  { id: "04", phase: 2, cargo: "Камень", from: "bulk", to: "metal", payload: 6000, rate: 846.4, minutes: 6, labelAt: "metal",
     note: "200 камня/мин на кирпич для электропечей и 150 на рельсы. Рельсы собираются на стройскладе, поэтому добавь там отдельный приём «Камень −» со своим лимитом." },
   { id: "05", phase: 2, cargo: "Сырая нефть", from: "oilfield", to: "oil", payload: 100000, rate: 9250, minutes: 8, labelAt: "oilfield", fluid: true,
     note: "9 250 нефти/мин на 8 НПЗ при продвинутой переработке: пластик 662, сера 101, кислота 810, ракетное топливо 10. На этапе 2 хватает 6 800 и 6 НПЗ." },
