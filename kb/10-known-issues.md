@@ -2,7 +2,7 @@
 
 # Известные расхождения в данных
 
-Результат автоматической проверки: ошибок **0**, предупреждений **3**, заметок **19**.
+Результат автоматической проверки: ошибок **0**, предупреждений **5**, заметок **19**.
 
 - `error` — битая ссылка (район/предмет не существует), ломает карту.
 - `warn` — вероятная опечатка/рассинхрон текста и цифр.
@@ -13,13 +13,15 @@
 - Л02: в заметке 4 поезд(а), а формула ceil(rate·minutes/batch) даёт 3
 - Л27: в заметке 3 поезд(а), а формула ceil(rate·minutes/batch) даёт 2
 - itemsByDistrictLink[military:science] есть, а потока в factoryFlows нет
+- dist/build-yard.css отличается от исходника — пересобери dist
+- dist/build-yard.html отличается от исходника — пересобери dist
 
 ## info
 
 - Номер линии Л17 пропущен
 - Номер линии Л18 пропущен
-- buildPlan.build: вход stone через Л04, а линия идёт в metal
 - buildPlan.build: вход steel-plate через Л12, а линия идёт в mechanics
+- buildPlan.build: вход stone через Л04, а линия идёт в metal
 - buildPlan.build: вход electronic-circuit через Л09, а линия идёт в science
 - buildPlan.robots: вход steel-plate через Л12, а линия идёт в mechanics
 - buildPlan.science: iron-plate 335/мин ≠ fleetPlan Л23 200/мин
