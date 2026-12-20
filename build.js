@@ -208,6 +208,11 @@
     const summary = el("div", "bp-summary");
     for (const [machine, count] of machines) summary.append(el("span", "bp-chip", icon(machine, 22), el("b", "", "× " + count), el("span", "", name(machine))));
     summary.append(el("span", "bp-chip bp-power", "⚡ " + plan.power));
+    if (id === "build") {
+      const link = el("a", "bp-chip", "Схема планировки →");
+      link.href = "build-yard.html";
+      summary.append(link);
+    }
     section.append(el("header", "bp-head",
       el("div", "", el("p", "bp-kind", `${district.kind} · этап ${district.phase}`), el("h2", "", district.title), el("p", "bp-short", district.short)),
       summary));

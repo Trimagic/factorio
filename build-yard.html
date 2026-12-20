@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Планировка стройсклада Factorio: депо разгрузки, шина ресурсов, цеха и погрузка — с расходами в минуту.">
+  <title>Схема стройсклада · Factorio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="metallurgy.css">
+  <link rel="stylesheet" href="build-yard.css">
+  <script src="item-data.js" defer></script>
+  <script src="build-plan.js" defer></script>
+  <script src="build-yard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">▥</span><span>FACTORY PLAN<span class="brand-caption">ПЛАНИРОВЩИК ДЛЯ FACTORIO</span></span></div>
+    <nav aria-label="Разделы планировщика"><a class="button metal-link" href="./">← Общая карта</a> <a class="button metal-link" href="districts.html">Районы</a> <a class="button metal-link" href="metallurgy.html">Металлургия</a> <a class="button metal-link" href="build.html#build">Застройка</a> <a class="button metal-link" href="rail-lab.html">Тренажёр Ж/д</a></nav>
+  </header>
+  <main class="districts">
+    <section class="intro">
+      <div>
+        <p class="eyebrow"><span></span> НАУВИС / СТРОЙСКЛАД / ПЛАНИРОВКА</p>
+        <h1>Схема стройсклада</h1>
+        <p class="subtitle">Слева депо разгрузки: сквозные карманы под поезд 1–3, самый большой поток ближе всех к шине. По центру шина: у каждой ленты подписан остаток после каждого цеха, и лента кончается у последнего потребителя. Цеха стоят в два ряда над шиной и под ней. Мелкие грузы и всё готовое возят роботы. Справа склад роботов и погрузка. Наведите курсор на карман, ленту или цех, чтобы увидеть подробности.</p>
+        <p class="bp-total" id="yard-total"></p>
+      </div>
+    </section>
+    <div class="yard-tools">
+      <div class="phase-buttons" id="yard-legend" aria-label="Подсветить предмет"></div>
+      <div class="phase-buttons">
+        <button type="button" class="phase-button" id="yard-fit">Вся схема</button>
+        <button type="button" class="phase-button" id="yard-big">Крупно</button>
+      </div>
+    </div>
+    <div class="yard-layout">
+      <div class="yard-board" id="yard-board"></div>
+      <aside class="yard-info" id="yard-info" aria-live="polite">
+        <h3>Подробности</h3>
+        <p class="yard-info-sub">Наведите курсор на карман, ленту или цех. Кнопки над схемой подсвечивают путь одного предмета.</p>
+        <ul class="yard-key">
+          <li><i class="k-wagon"></i><span>вагон и манипуляторы разгрузки</span></li>
+          <li><i class="k-chest"></i><span>сундук-поставщик (роботы)</span></li>
+          <li><i class="k-under"></i><span>подземная лента под соседним путём</span></li>
+          <li><i class="k-robot"></i><span>цех берёт часть входов роботами</span></li>
+        </ul>
+      </aside>
+    </div>
+    <section class="yard-tables">
+      <div>
+        <h2>Разгрузка</h2>
+        <table><thead><tr><th>Карман</th><th>Груз</th><th>/мин</th><th>Откуда</th><th>Поезд 1–3</th><th>Куда</th></tr></thead><tbody id="yard-unload"></tbody></table>
+      </div>
+      <div>
+        <h2>Шина</h2>
+        <table><thead><tr><th>Линия</th><th>Груз</th><th>/мин</th><th>Загрузка</th><th>Длина, клеток</th><th>Потребители по порядку</th></tr></thead><tbody id="yard-bus"></tbody></table>
+      </div>
+      <div>
+        <h2>Роботами</h2>
+        <table><thead><tr><th>Груз</th><th>/мин</th><th>Цеха</th></tr></thead><tbody id="yard-robot"></tbody></table>
+      </div>
+      <div>
+        <h2>Погрузка и склад</h2>
+        <table><thead><tr><th>Станция</th><th>Груз, /мин</th><th>Куда</th></tr></thead><tbody id="yard-load"></tbody></table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
